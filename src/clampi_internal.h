@@ -6,8 +6,11 @@
 #include <assert.h>
 #include "clampi.h"
 #include "AVL/AvlTree.h"
+#include <string.h> // katric: memcpy (MEMCPY without CL_SSEMEMCPY)
 //#include "utils.h"
+#ifndef CLAMPI_NO_CONFIG_H // katric: the CMake build passes its macros on the command line
 #include "../config.h"
+#endif
 
 //#define CLDEBUG
 
@@ -121,7 +124,9 @@
 #endif
 
 
+#if defined(__x86_64__) // katric: the SSE memcpy is x86 assembly; plain memcpy elsewhere
 #define CL_SSEMEMCPY
+#endif
 #ifdef CL_SSEMEMCPY
     #define MEMCPY(to, from, len) sse_memcpy(to, from, len)
 #else
@@ -256,7 +261,7 @@ typedef struct cl_conf{
     uint32_t htsize; /* Starting HT size */
     uint64_t memsize; /* Memory buffer size (in bytes) */
 } cl_conf_t;
-cl_conf_t clampi;
+extern cl_conf_t clampi; // katric: defined in clampi.c (a definition in the header breaks -fno-common, GCC >= 10)
 
 /* Utility macros */
 #define CL_HT_ENTRIES(c) (c->ht_entries)

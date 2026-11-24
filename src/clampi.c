@@ -9,6 +9,8 @@
 
 #include "clampi.h"
 #include "clampi_internal.h"
+
+cl_conf_t clampi; // katric: the one definition (was in clampi_internal.h)
 #include "mpi_wrapper.h"
 
 

@@ -156,7 +156,7 @@ trailer:
 #endif
 
 #ifdef CL_FASTRAND
-uint64_t g_seed;
+static uint64_t g_seed; // katric: file-local (generic name, no clashes in a shared binary)
 
 uint32_t fast_srand(uint64_t seed){
     g_seed = seed;
