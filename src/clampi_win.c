@@ -57,10 +57,15 @@ int _cl_win_init(CMPI_Win * win, MPI_Comm comm, MPI_Info info){
     cache = (cl_cache_t *) win->cache;
 
     /* set win mode */
-    char mode;
+    /* katric: the mode is one character of the CLAMPI_* strings. It was read into a single char (MPI_Info_get writes
+       valuelen + 1 bytes) and compared with / assigned the string constants themselves, so `mode` became the low byte
+       of a pointer, practically never CLAMPI_TRANSPARENT[0]: windows behaved as CLAMPI_ALWAYS_CACHE whatever was
+       requested. Now the requested mode is used, CLAMPI_TRANSPARENT by default as documented. */
+    char mode_str[2] = {0, 0};
+    char mode = CLAMPI_TRANSPARENT[0];
     int flag=0;
-    if (info!=MPI_INFO_NULL) MPI_Info_get(info, CLAMPI_MODE, 1, &mode, &flag);
-    if (!flag || (mode!=CLAMPI_ALWAYS_CACHE && mode!=CLAMPI_USER_DEFINED)) mode = CLAMPI_TRANSPARENT;
+    if (info!=MPI_INFO_NULL) MPI_Info_get(info, CLAMPI_MODE, 1, mode_str, &flag);
+    if (flag && (mode_str[0]==CLAMPI_ALWAYS_CACHE[0] || mode_str[0]==CLAMPI_USER_DEFINED[0])) mode = mode_str[0];
     cache->mode = mode;
 
     /* number of ht entries */
