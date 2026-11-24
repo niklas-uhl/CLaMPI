@@ -117,7 +117,12 @@
 #define USE_POSIX_MEMALIGN
 #ifdef USE_POSIX_MEMALIGN
     //#define ALLOC(size, type, dest) { posix_memalign((void**) &dest, CACHE_LINE, size); }
+#if defined(__APPLE__) // katric: C11 aligned_alloc needs a size that is a multiple of the alignment; macOS returns
+                       // NULL otherwise, glibc does not check (Linux unchanged)
+    #define ALLOC(size, type, dest) { dest = (type *) aligned_alloc(CACHE_LINE, (((size) + CACHE_LINE - 1) / CACHE_LINE) * CACHE_LINE); }
+#else
     #define ALLOC(size, type, dest) { dest = (type *) aligned_alloc(CACHE_LINE, size); }
+#endif
 
 #else
     #define ALLOC(size, type, dest) { dest = (type *) malloc(size); }
