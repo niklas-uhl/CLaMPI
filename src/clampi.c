@@ -14,6 +14,12 @@ cl_conf_t clampi; // katric: the one definition (was in clampi_internal.h)
 #include "mpi_wrapper.h"
 
 
+/* katric: see clampi.h */
+void cl_set_sizes(uint64_t mem_size, uint32_t ht_entries){
+    clampi.memsize = mem_size;
+    clampi.htsize = ht_entries;
+}
+
 /**** Initialization functions ****/
 int _cl_win_init(CMPI_Win *  win, MPI_Comm comm);
 

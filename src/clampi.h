@@ -91,6 +91,9 @@ typedef struct _cl_stats_full{
 } cl_stats_full;
 
 void cl_init();
+/* katric: set the sizes of the caches of windows created (or cl_reset) from now on. cl_init() takes them from
+   CL_MEM_SIZE / CL_HT_ENTRIES once; this is for callers that pick them per window (LCC). */
+void cl_set_sizes(uint64_t mem_size, uint32_t ht_entries);
 
 int CMPI_Get(void * origin_addr, int origin_count, MPI_Datatype origin_datatype, int target_rank, MPI_Aint target_disp, int target_count, MPI_Datatype target_datatype, CMPI_Win win);
 
