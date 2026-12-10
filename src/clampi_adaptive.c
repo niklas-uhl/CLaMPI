@@ -47,7 +47,7 @@ int cl_adapt(CMPI_Win win, int reset){
         free(cache->table_ptr);
         free(cache->free_entries);
         free(cache->table);
-        free(cache->free_idx);
+        Tree_Free(cache->free_idx);
         ALLOC(CL_HT_ENTRIES(cache)*2*sizeof(cl_entry_t), void, TABLEPTR(cache));
         ALLOC(CL_HT_ENTRIES(cache)*sizeof(cl_index_t), cl_index_t, cache->table);
         ALLOC(CL_HT_ENTRIES(cache)*2*sizeof(uint32_t), uint32_t, cache->free_entries);

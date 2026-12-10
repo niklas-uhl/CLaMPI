@@ -14,6 +14,7 @@ Node  Tree_SearchNode (Tree t, void *data);
 void *  Tree_CSearchNode (Tree t, void *data); //ceil
 
 void Tree_Empty(Tree t);
+void Tree_Free(Tree t);
  
 Node  Tree_FirstNode  (Tree t);
 Node  Tree_LastNode   (Tree t);
