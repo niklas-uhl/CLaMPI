@@ -71,6 +71,9 @@ int _cl_win_init(CMPI_Win * win, MPI_Comm comm, MPI_Info info){
     /* number of ht entries */
     cache->ht_entries = clampi.htsize;
 
+    /* katric: the hash this window uses for its whole lifetime */
+    cache->mixed_hash = clampi.mixed_hash;
+
     /* memory size */
     cache->mem_size = CLALIGN(clampi.memsize);
 
