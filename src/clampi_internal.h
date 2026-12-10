@@ -230,6 +230,7 @@ typedef struct _cl_cache{
     Tree free_idx;
     
     uint32_t ht_entries;
+    uint8_t mixed_hash; /* katric: the window's hash (clampi.mixed_hash at creation), fixed for its lifetime */
 
     uint64_t mem_size;
     cl_index_t * table;
@@ -265,6 +266,7 @@ typedef struct cl_conf{
     uint8_t init;
     uint32_t htsize; /* Starting HT size */
     uint64_t memsize; /* Memory buffer size (in bytes) */
+    uint8_t mixed_hash; /* katric: hash of windows created from now on, see cl_set_mixed_hash() */
 } cl_conf_t;
 extern cl_conf_t clampi; // katric: defined in clampi.c (a definition in the header breaks -fno-common, GCC >= 10)
 

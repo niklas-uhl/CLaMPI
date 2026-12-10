@@ -32,13 +32,23 @@
     res = x % htsize; \
  }
 #elif defined(CUCKOO_HASHING)
+ /* katric: uses the `cache` in scope: cache->mixed_hash selects the hash (cl_set_mixed_hash()) */
  #define CMPI_HASH(table, o, res, htsize) \
  { \
-    int a[] = {33, 5, 51, 19}; \
-    uint64_t h = 5381; \
-    h = (h*a[table] + o.rank);  \
-    h = (h*a[table] + o.addr); \
-    h = (h*a[table] + o.size); \
+    uint64_t h; \
+    if (cache->mixed_hash) { \
+        h = ((uint64_t) (uint32_t) o.rank << 32) ^ (uint64_t) (uint32_t) o.addr; \
+        h ^= ((uint64_t) o.size << 17) ^ ((uint64_t) (table) * 0x9E3779B97F4A7C15ull); \
+        h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull; \
+        h = (h ^ (h >> 27)) * 0x94D049BB133111EBull; \
+        h ^= h >> 31; \
+    } else { \
+        int a[] = {33, 5, 51, 19}; \
+        h = 5381; \
+        h = (h*a[table] + o.rank);  \
+        h = (h*a[table] + o.addr); \
+        h = (h*a[table] + o.size); \
+    } \
     res = h % CL_CUCKOO_TABLE_SIZE(htsize); \
  }
 #endif

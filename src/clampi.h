@@ -94,6 +94,12 @@ void cl_init();
 /* katric: set the sizes of the caches of windows created (or cl_reset) from now on. cl_init() takes them from
    CL_MEM_SIZE / CL_HT_ENTRIES once; this is for callers that pick them per window (LCC). */
 void cl_set_sizes(uint64_t mem_size, uint32_t ht_entries);
+/* katric: nonzero: windows created from now on hash their keys with a mixing function (splitmix64 finalizer) instead
+   of the published h = a*(a*(a*5381 + rank) + addr) + size, a in {33, 5, 51, 19}. The published hash is linear with
+   small multipliers: keys from few target ranks reach only ~(disp range + a * rank range) slots per cuckoo table,
+   whatever its size, so inserts fail at a fixed rate and the adaptive scheme grows the table without bound.
+   Default 0 (published). */
+void cl_set_mixed_hash(int on);
 
 int CMPI_Get(void * origin_addr, int origin_count, MPI_Datatype origin_datatype, int target_rank, MPI_Aint target_disp, int target_count, MPI_Datatype target_datatype, CMPI_Win win);
 
