@@ -82,6 +82,13 @@ Tree Tree_New (int (*comp)(void *, void *), void (*print)(void *, void *), void 
  
 
 
+void Tree_Free(Tree t){
+    if (t == NULL) return;
+    free(t->nodes);
+    free(t->free_nodes);
+    free(t);
+}
+
 void Tree_Empty(Tree t){
     for (int i=0; i<t->tot_nodes; i++) t->free_nodes[i] = i;
     t->next_free_node = t->tot_nodes-1;
